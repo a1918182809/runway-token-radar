@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runway · pre-token radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b>Runway</b><span id="asof"></span></div>
+  <nav>
+    <button data-tab="radar" class="on">Pre-token radar</button>
+    <button data-tab="live">Already trading</button>
+    <button data-tab="method">How it is valued</button>
+  </nav>
+</header>
+<section class="stats" id="stats"></section>
+<main>
+  <section id="radar">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search protocol or chain">
+      <select id="category"></select>
+      <select id="chain"></select>
+      <select id="tier"><option value="">All tiers</option><option value="watch">Watchlist</option><option value="early">Early (below floor)</option></select>
+      <select id="effort"><option value="">Any effort</option><option>Passive</option><option>Active</option></select>
+      <label><input id="rising" type="checkbox"> TVL rising</label>
+      <button id="reset">Reset</button>
+      <span id="count"></span>
+    </div>
+    <div class="split">
+      <div class="scroll"><table id="board"></table></div>
+      <aside id="detail"></aside>
+    </div>
+  </section>
+  <section id="live" hidden><div class="scroll"><table id="liveTable"></table></div></section>
+  <section id="method" hidden></section>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
